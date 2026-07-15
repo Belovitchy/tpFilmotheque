@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Ajout du moteur de template Thymeleaf -->
+<html xmlns:th="http://www.thymeleaf.org"
+data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
+												contenuPage=~{:: main},
+												ressourcesSupp=~{:: #ressources-css})}">
+<head>
+
+<title>Film</title>
+
+<th:block id="ressources-css">
+	<link rel="stylesheet" href="/css/demo-form.css">
+</th:block>
+
+
+
+</head>
+<body>  
+   <main>
+   		<form action="">
+   			<h1>Création d'un film[En cours de construction]</h1>
+   			<ul class="flex-outer">
+   			<li>
+   			<label for="selectGenres">Genre :</label>
+   			<select id="selectGenres">
+   				<option data-th-each="genre : ${genresSession}" data-th-text="${genre.titre}"></option>
+   			</select>
+   			</li>  				
+   			
+   			</ul>
+   			
+   		</form>
+		 
+   </main>
+</body>
+</html>

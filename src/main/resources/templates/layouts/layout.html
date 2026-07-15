@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Déclaration du fragment principal – le layout layout-demo -->
+<html xmlns:th="http://www.thymeleaf.org" data-th-fragment="layout-demo(titrePage, contenuPage, ressourcesSupp)">
+<head>
+	<meta charset="UTF-8">
+	<title data-th-replace="${titrePage}"></title>
+	
+	<link rel="stylesheet" data-th-href="@{/CSS/general.css}">
+	<link rel="stylesheet" data-th-href="@{/CSS/layout.css}">
+	
+	<!-- Permettre d’ajouter ou non des ressources CSS -->
+	<th:block data-th-replace="${ressourcesSupp} ?: ~{}"></th:block>
+	
+	<link rel="icon" data-th-href="@{/images/logoFilmotheque.png}" sizes="32*32">
+</head>
+
+<body>
+    <!-- Intégration du fragment d'entête -->
+    <div data-th-replace="~{fragments/fragment-entete :: frag-entete}"></div>
+    
+    <!-- Rendre variable le contenu de la page -->
+    <main data-th-replace="${contenuPage} ?: ~{}">
+        Contenu de la page
+    </main>
+    <!-- Intégration du fragment footer -->
+    <div data-th-replace="~{fragments/fragment-piedpage :: frag-piedpage}"></div>
+</body>
+
+</html>

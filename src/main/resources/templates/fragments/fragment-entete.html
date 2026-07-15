@@ -1,0 +1,16 @@
+<header xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-entete">
+        <h1 id="nav-title"><a href="/"><img id="logoEntete"
+        alt="bobine de film"
+        src="/images/logoFilmotheque.png">	Filmothèque</a>
+        <span data-th-if="${membreSession != null && membreSession.id > 0}"
+        data-th-text="${membreSession.prenom}"></span>
+        </h1>
+        <nav>
+            <ul>
+                <li><a href="/films">Films</a></li>
+                <li><a href="/films/creer">Créer</a></li>
+                <li><a href="/contexte">Contextes</a></li>
+                
+            </ul>
+        </nav>
+    </header>

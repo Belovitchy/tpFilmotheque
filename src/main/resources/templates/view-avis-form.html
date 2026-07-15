@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
+												contenuPage=~{:: main},
+												ressourcesSupp=~{:: #ressources-css})}">
+<head>
+<meta charset="UTF-8">
+
+<title>Avis</title>
+
+<th:block id="ressources-css">
+	<link rel="stylesheet" href="/css/demo-form.css">
+</th:block>
+
+</head>
+<body>
+   
+    
+    <main >
+        <form data-th-action="@{/avis/creer?idFilm=}+${idFilm}" method="post"
+        data-th-object="${avis}">
+        	<h1>Ajouter un avis au film : <span data-th-text ="${titreFilm}"></span></h1>
+        		<ul class="flex-outer">
+	        		<li>
+	        			<label for="inputNote">Note : </label>
+	        			<input type="number" name="note" id="inputNote" required min="0" max="5"
+	        			data-th-field="*{note}"/>
+	        		</li>
+	        		<li>
+	        			<label for="inputCommentaire">Commentaire : </label>
+	        			<textarea  name="commentaire" id="inputCommentaire"
+	        			required minlength="1" maxlength="255" rows="3"
+	        			data-th-field="*{commentaire}"></textarea>
+	        		</li>
+	        		<li>
+	        			<button type="submit">ENREGISTRER</button>
+	        		</li>       			
+        		</ul>
+        </form>
+    </main>
+</body>
+</html>

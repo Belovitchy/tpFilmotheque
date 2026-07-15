@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
+												contenuPage=~{:: .center-main},
+												ressourcesSupp=~{::#ressources-css})}">
+<head>
+<meta charset="UTF-8">
+
+<title>Contextes</title>
+
+<th:block id="ressources-css">
+	<link rel="stylesheet" href="/css/tp-contexte.css">
+</th:block>
+
+</head>
+<body>
+   
+    
+    <main class="center-main">
+        <section class="center-section">
+            <h1 style="text-align:center">Contexte de session - simulation page login</h1>
+            
+            <th:block data-th-if="${membreSession == null || membreSession.id == 0}">
+            	<a href="/contexte/session?email=jtrillard@campus-eni.fr">Julien</a>
+	            <a href="/contexte/session?email=sgobin@campus-eni.fr">Stéphane [Admin]</a>
+	            <a href="/contexte/session?email=abaille@campus-eni.fr">Anne-lise</a>
+            </th:block>
+            <th:block data-th-if="${membreSession != null && membreSession.id > 0}">
+            	<a href="/contexte/cloture">Déconnection</a>
+            </th:block>
+            
+            
+            
+            
+        </section>
+    </main>
+</body>
+</html>

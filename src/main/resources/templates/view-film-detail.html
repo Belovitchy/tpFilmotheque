@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Ajout du moteur de template Thymeleaf -->
+<html xmlns:th="http://www.thymeleaf.org"
+data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
+												contenuPage=~{:: main},
+												ressourcesSupp=~{:: #ressources-css})}">
+<head>
+
+<title>Film</title>
+
+<th:block id="ressources-css">
+	<link rel="stylesheet" href="/css/demo-form.css">
+</th:block>
+
+
+
+</head>
+<body>  
+   <main>
+		<div data-th-replace="~{fragments/fragment-film-form :: frag-film-form(
+		urlAction='',
+		titreForm='Détail du Film')}"></div>   
+   </main>
+</body>
+</html>
