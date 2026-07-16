@@ -6,7 +6,7 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
 <head>
 <meta charset="UTF-8">
 
-<title>Accueil</title>
+<title data-th-text="#{index.title}"></title>
 
 </head>
 <body>
@@ -14,7 +14,7 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
     
     <main class="center-main">
         <section class="center-section">
-            <h1 style="text-align:center">Contenu Variable</h1>
+            <h1 style="text-align:center" data-th-text="#{index.h1}"></h1>
             
         </section>
     </main>

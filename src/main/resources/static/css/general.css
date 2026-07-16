@@ -68,3 +68,5 @@ main h1 {
 	text-align: center;
 }
 
+#nav-title div>a>img {width: 25px;}
+

@@ -1,16 +1,30 @@
-<header xmlns:th="http://www.thymeleaf.org" data-th-fragment="frag-entete">
-        <h1 id="nav-title"><a href="/"><img id="logoEntete"
-        alt="bobine de film"
-        src="/images/logoFilmotheque.png">	Filmothèque</a>
-        <span data-th-if="${membreSession != null && membreSession.id > 0}"
-        data-th-text="${membreSession.prenom}"></span>
-        </h1>
-        <nav>
-            <ul>
-                <li><a href="/films">Films</a></li>
-                <li><a href="/films/creer">Créer</a></li>
-                <li><a href="/contexte">Contextes</a></li>
-                
-            </ul>
-        </nav>
-    </header>
+<header xmlns:th="http://www.thymeleaf.org"
+	data-th-fragment="frag-entete">
+	<section id="nav-title">
+	<h1>
+		<a href="/"><img id="logoEntete" alt="bobine de film"
+			src="/images/logoFilmotheque.png" >
+			<span data-th-text="#{nom-application}"></span></a>
+		<span data-th-if="${membreSession != null && membreSession.id > 0}"
+			data-th-text="${membreSession.prenom}"></span>
+	</h1>
+		<div>
+			<a href="/?language=fr"><img alt="Français" src="/images/French.webp"></a> 
+            <a href="/?language=en"><img alt="English" src="/images/English.webp"></a>
+		
+		</div>
+
+	</section>
+	<nav>
+		<ul>
+			<li><a href="/films" data-th-text="#{frag-entete.a.films}"></a></li>
+			<th:block data-th-if="${membreSession != null
+			&& membreSession.id>0 && membreSession.admin }">
+				<li><a href="/films/creer" data-th-text="#{frag-entete.a.films.creer}"></a></li>
+			</th:block>
+			
+			<li><a href="/contexte" data-th-text="#{frag-entete.a.contexte}"></a></li>
+
+		</ul>
+	</nav>
+</header>

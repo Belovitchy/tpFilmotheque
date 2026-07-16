@@ -17,15 +17,15 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
 <!-- Navbar -->
 
     <main>
-    <h1>Les films de l'ENI</h1>
+    <h1 data-th-text ="#{view-films.h1}"></h1>
     <table>
         <thead>
             <tr>
-            	<th>Genre</th>
-                <th>Année</th>
-                <th>Titre</th>
-                <th>Réalisateur</th>
-                <th>Action</th>
+            	<th data-th-text ="#{view-films.th.genre}"></th>
+                <th data-th-text ="#{view-films.th.annee}"></th>
+                <th data-th-text ="#{view-films.th.titre}"></th>
+                <th data-th-text ="#{view-films.th.realisateur}"></th>
+                <th data-th-text ="#{view-films.th.actions}"></th>
                 
             </tr>
         </thead>
@@ -37,9 +37,11 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
                 <td data-th-text="${item.titre}"></td>
                 <td data-th-text="${item.realisateur.prenom+' '+item.realisateur.nom}"></td>
                 <td>
-                	<a data-th-href="@{/films/detail(id=${item.id})}">Détail</a>
+                	<a data-th-href="@{/films/detail(id=${item.id})}"
+                	data-th-text ="#{view-films.th.actions.detail}"></a>
                 	<a data-th-if="${membreSession != null && membreSession.id > 0}"
-                	data-th-href="@{/avis/creer(idFilm=${item.id})}">Avis</a>
+                	data-th-href="@{/avis/creer(idFilm=${item.id})}"
+                	data-th-text ="#{view-films.th.actions.avis}"></a>
                 </td>
             </tr>
         </tbody>
