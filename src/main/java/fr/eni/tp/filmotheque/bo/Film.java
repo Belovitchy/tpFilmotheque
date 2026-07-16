@@ -42,6 +42,8 @@ public class Film implements Serializable{
 	
 
 	public Film() {
+		acteurs = new ArrayList<>();
+		avis = new ArrayList<>();
 	}
 
 	public List<Avis> getAvis() {
