@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,7 @@ import fr.eni.tp.filmotheque.bo.Film;
 import fr.eni.tp.filmotheque.bo.Genre;
 import fr.eni.tp.filmotheque.bo.Membre;
 import fr.eni.tp.filmotheque.bo.Participant;
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/films")
@@ -59,10 +61,22 @@ public class FilmController {
 	
 	@PostMapping("/creer")
 	public String creerFilm(
-			@ModelAttribute("film")Film film) {
-		System.out.println(film);
-		filmService.creerFilm(film);
-		return "redirect:/films";
+			@Valid @ModelAttribute("film")Film film,
+			BindingResult bindingResult,
+			@ModelAttribute("membreSession")Membre membre) {
+		if (membre.isAdmin() && membre != null && membre.getId()>0) {
+			if (bindingResult.hasErrors()) {
+				return "view-film-creer";
+			} else {
+				System.out.println(film);
+				filmService.creerFilm(film);
+				return "redirect:/films";
+			}
+		} else {
+			System.out.println("aucun membre en session");
+			return "redirect:/films";
+		}	
+		
 	}
 	
 	@GetMapping

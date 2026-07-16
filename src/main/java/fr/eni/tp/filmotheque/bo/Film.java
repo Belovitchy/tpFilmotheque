@@ -5,18 +5,38 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class Film implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	
 	private long id;
+	
+	@NotBlank
+	@Size(min=2, max=250, message="entre 2 et 250 charactères")
 	private String titre;
+	
+	
+	@Min(value=1900, message="après 1900")
 	private int annee;
+	
+	@Positive(message="doit etre un entier positif")
 	private int duree;
+	
+	@NotBlank
+	@Size(min=20, max=250, message="entre 20 et 250 charactères")
 	private String synopsis;
 	
+	@NotNull(message="ne doit pas etre null")
 	private Participant realisateur;
 	private List<Participant> acteurs;
+	
+	@NotNull(message="ne doit pas etre null")
 	private Genre genre;
 	private List<Avis> avis;
 	

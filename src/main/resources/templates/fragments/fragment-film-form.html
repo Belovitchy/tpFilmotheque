@@ -3,9 +3,10 @@
 	data-th-action="@{${urlAction}}" data-th-object="${film}">
 
 	<h1 data-th-text="${titreForm}"></h1>
+	<div
+		data-th-replace="~{fragments/errors/fragment-errors :: frag-errors}"></div>
 	<ul class="flex-outer">
-		<li><label for="inputGenre">Genre : </label>
-			<th:block
+		<li><label for="inputGenre">Genre : </label> <th:block
 				data-th-if="${#strings.isEmpty(urlAction)}">
 
 				<input type="text" name="genre" id="inputGenre"
@@ -18,17 +19,24 @@
 					<option data-th-each="genre : ${genresSession}"
 						data-th-value="${genre.id}" data-th-text="${genre.titre}"></option>
 				</select>
-
+				<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(genre)}"></div>
 			</th:block></li>
 
 		<li><label for="inputAnnee">Année : </label> <input type="text"
-			name="annee" id="inputAnnee"
-			data-th-disabled="${#strings.isEmpty(urlAction)}"
-			data-th-field="*{annee}" /></li>
+			id="inputAnnee" data-th-disabled="${#strings.isEmpty(urlAction)}"
+			data-th-field="*{annee}" /> <th:block
+				data-th-if="${not #strings.isEmpty(urlAction)}">
+				<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(annee)}"></div>
+			</th:block></li>
 		<li><label for="inputTitre">Titre : </label> <input type="text"
-			name="titre" id="inputTitre"
-			data-th-disabled="${#strings.isEmpty(urlAction)}"
-			data-th-field="*{titre}" /></li>
+			id="inputTitre" data-th-disabled="${#strings.isEmpty(urlAction)}"
+			data-th-field="*{titre}" /> <th:block
+				data-th-if="${not #strings.isEmpty(urlAction)}">
+				<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(titre)}"></div>
+			</th:block></li>
 		<li><label for="inputRealisateur">Réalisateur : </label> <th:block
 				data-th-if="${not #strings.isEmpty(urlAction)}">
 				<select id="inputRealisateur" data-th-field="*{realisateur}">
@@ -36,6 +44,8 @@
 						data-th-replace="~{fragments/fragment-participants-form :: frag-participants-form}">
 					</th:block>
 				</select>
+				<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(realisateur)}"></div>
 			</th:block> <th:block data-th-if="${#strings.isEmpty(urlAction)}">
 				<input type="text" name="realisateur" id="inputRealisateur"
 					data-th-disabled="${#strings.isEmpty(urlAction)}"
@@ -43,9 +53,13 @@
 
 			</th:block></li>
 		<li><label for="inputDuree">Durée(minutes) : </label> <input
-			type="text" name="duree" id="inputDuree"
+			type="text" id="inputDuree"
 			data-th-disabled="${#strings.isEmpty(urlAction)}"
-			data-th-field="*{duree}" /></li>
+			data-th-field="*{duree}" /> <th:block
+				data-th-if="${not #strings.isEmpty(urlAction)}">
+				<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(duree)}"></div>
+			</th:block></li>
 
 		<li><label for="selectActeurs">Acteur(s) : </label> <th:block
 				data-th-if="${#strings.isEmpty(urlAction)}">
@@ -66,7 +80,13 @@
 		<li><label for="inputSynopsis">Synopsis : </label> <textarea
 				name="synopsis" id="inputSynopsis"
 				data-th-disabled="${#strings.isEmpty(urlAction)}"
-				data-th-field="*{synopsis}" rows="4"></textarea></li>
+				data-th-field="*{synopsis}" rows="4"></textarea>
+				<th:block data-th-if="${not #strings.isEmpty(urlAction)}">
+					<div
+				data-th-replace="~{fragments/errors/fragment-error :: frag-error(synopsis)}"></div>
+				</th:block>
+			
+		</li>
 		<th:block
 			data-th-if="${not #lists.isEmpty(film.avis) && #strings.isEmpty(urlAction)}">
 			<li data-th-replace="~{fragments/fragment-avis :: frag-avis}"></li>
