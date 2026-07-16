@@ -9,6 +9,9 @@ public class Genre implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	
+	public Genre() {
+	}
+	
 	public Genre(long id, String titre) {
 		this.id = id;
 		this.titre = titre;

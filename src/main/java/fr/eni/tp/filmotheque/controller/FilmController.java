@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
@@ -14,11 +15,13 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import fr.eni.tp.filmotheque.bll.FilmService;
 import fr.eni.tp.filmotheque.bo.Film;
 import fr.eni.tp.filmotheque.bo.Genre;
+import fr.eni.tp.filmotheque.bo.Membre;
+import fr.eni.tp.filmotheque.bo.Participant;
 
 @Controller
 @RequestMapping("/films")
 //mise en session de la liste de genres
-@SessionAttributes({"genresSession", "membreSession"})
+@SessionAttributes({"genresSession", "membreSession", "participantsSession"})
 public class FilmController {
 	
 	private FilmService filmService;
@@ -35,17 +38,38 @@ public class FilmController {
 		return filmService.consulterGenres();
 	}
 	
+	//charger liste participants en session
+	@ModelAttribute("participantsSession")
+	public List<Participant> chargerParticipantsSession(){
+		System.out.println("Chargement en session de tout les participants");
+		System.out.println(filmService.consulterParticipants());
+		return filmService.consulterParticipants();
+	}
+	
 	@GetMapping("/creer")
-	public String afficherCreerFilm(
-			@ModelAttribute("genresSession")List<Genre> listeGenres) {
-		return "view-film-creer";
+	public String afficherCreerFilm(Model model,			
+			@ModelAttribute("membreSession")Membre membre) {
+		if(membre.isAdmin() && membre != null && membre.getId()>0) {
+			model.addAttribute("film", new Film());			
+			return "view-film-creer";
+		}else {
+			return "redirect:/films";
+		}		
+	}
+	
+	@PostMapping("/creer")
+	public String creerFilm(
+			@ModelAttribute("film")Film film) {
+		System.out.println(film);
+		filmService.creerFilm(film);
+		return "redirect:/films";
 	}
 	
 	@GetMapping
 	public String afficherFilms(Model model) {
 		List<Film> listFilms = filmService.consulterFilms();
 		model.addAttribute("films", listFilms);
-		return "view-films";
+		return "view-films"; // condition membreSession
 	}
 	
 	@GetMapping("/detail")

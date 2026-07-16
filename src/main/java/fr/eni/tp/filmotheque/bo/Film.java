@@ -41,6 +41,9 @@ public class Film implements Serializable{
 	
 	
 
+	public Film() {
+	}
+
 	public List<Avis> getAvis() {
 		return avis;
 	}

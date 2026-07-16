@@ -6,7 +6,7 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
 												ressourcesSupp=~{:: #ressources-css})}">
 <head>
 
-<title>Film</title>
+<title>Créer</title>
 
 <th:block id="ressources-css">
 	<link rel="stylesheet" href="/css/demo-form.css">
@@ -17,19 +17,10 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
 </head>
 <body>  
    <main>
-   		<form action="">
-   			<h1>Création d'un film[En cours de construction]</h1>
-   			<ul class="flex-outer">
-   			<li>
-   			<label for="selectGenres">Genre :</label>
-   			<select id="selectGenres">
-   				<option data-th-each="genre : ${genresSession}" data-th-text="${genre.titre}"></option>
-   			</select>
-   			</li>  				
-   			
-   			</ul>
-   			
-   		</form>
+   		<div data-th-replace="~{fragments/fragment-film-form :: frag-film-form(
+		urlAction='/films/creer',
+		titreForm='Création du Film')}">  			  			
+   		</div>
 		 
    </main>
 </body>

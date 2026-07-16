@@ -1,45 +1,83 @@
 <form xmlns:th="http://www.thymeleaf.org"
-data-th-fragment="frag-film-form(urlAction, titreForm)" method="post" data-th-action="@{${urlAction}}">
-    
-    <h1 data-th-text="${titreForm}"></h1>
-        <ul class="flex-outer">
-            <li>
-            <label for="inputGenre">Genre : </label> 
-            <input type="text" name="genre" id="inputGenre" data-th-disabled="${#strings.isEmpty(urlAction)}"  
-               data-th-value="${film.genre.titre}"/>
-        </li>
-            <li>
-            <label for="inputAnnee">Année : </label> 
-            <input type="text" name="annee" id="inputAnnee" data-th-disabled="${#strings.isEmpty(urlAction)}" 
-               data-th-value="${film.annee}"/>
-        </li>
-        <li>
-            <label for="inputTitre">Titre : </label> 
-            <input type="text" name="titre" id="inputTitre" data-th-disabled="${#strings.isEmpty(urlAction)}" 
-               data-th-value="${film.titre}"/>
-        </li>
-        <li>
-            <label for="inputRealisateur">Réalisateur : </label> 
-            <input type="text" name="realisateur" id="inputRealisateur" data-th-disabled="${#strings.isEmpty(urlAction)}" 
-               data-th-value="${film.realisateur.prenom+' '+film.realisateur.nom}"/>
-        </li>
-        <li>
-            <label for="inputDuree">Durée(minutes) : </label> 
-            <input type="text" name="duree" id="inputDuree" data-th-disabled="${#strings.isEmpty(urlAction)}" 
-               data-th-value="${film.duree}"/>
-        </li>
-        <li data-th-if="${not #lists.isEmpty(film.acteurs)}">
-            <label for="selectActeurs">Acteurs : </label> 
-            <select id="selectActeurs" data-th-disabled="${#strings.isEmpty(urlAction)}" multiple="multiple">
-            <option data-th-each="acteur:${film.acteurs}"  data-th-text = "${'- '+acteur.prenom+' '+acteur.nom}"></option>
-            </select>
-        </li>
-        <li>
-            <label for="inputSynopsis">Synopsis : </label> 
-            <textarea name="synopsis" id="inputSynopsis" data-th-disabled="${#strings.isEmpty(urlAction)}" 
-               data-th-field="${film.synopsis}" rows="4"></textarea>
-        </li>
-            
-        </ul>
-    
-    </form>
+	data-th-fragment="frag-film-form(urlAction, titreForm)" method="post"
+	data-th-action="@{${urlAction}}" data-th-object="${film}">
+
+	<h1 data-th-text="${titreForm}"></h1>
+	<ul class="flex-outer">
+		<li><label for="inputGenre">Genre : </label>
+			<th:block
+				data-th-if="${#strings.isEmpty(urlAction)}">
+
+				<input type="text" name="genre" id="inputGenre"
+					data-th-disabled="${#strings.isEmpty(urlAction)}"
+					data-th-field="*{genre.titre}" />
+
+			</th:block> <th:block data-th-if="${not #strings.isEmpty(urlAction)}">
+
+				<select id="inputGenre" data-th-field="*{genre}">
+					<option data-th-each="genre : ${genresSession}"
+						data-th-value="${genre.id}" data-th-text="${genre.titre}"></option>
+				</select>
+
+			</th:block></li>
+
+		<li><label for="inputAnnee">Année : </label> <input type="text"
+			name="annee" id="inputAnnee"
+			data-th-disabled="${#strings.isEmpty(urlAction)}"
+			data-th-field="*{annee}" /></li>
+		<li><label for="inputTitre">Titre : </label> <input type="text"
+			name="titre" id="inputTitre"
+			data-th-disabled="${#strings.isEmpty(urlAction)}"
+			data-th-field="*{titre}" /></li>
+		<li><label for="inputRealisateur">Réalisateur : </label> <th:block
+				data-th-if="${not #strings.isEmpty(urlAction)}">
+				<select id="inputRealisateur" data-th-field="*{realisateur}">
+					<th:block
+						data-th-replace="~{fragments/fragment-participants-form :: frag-participants-form}">
+					</th:block>
+				</select>
+			</th:block> <th:block data-th-if="${#strings.isEmpty(urlAction)}">
+				<input type="text" name="realisateur" id="inputRealisateur"
+					data-th-disabled="${#strings.isEmpty(urlAction)}"
+					data-th-value="*{realisateur.prenom+' '+realisateur.nom}" />
+
+			</th:block></li>
+		<li><label for="inputDuree">Durée(minutes) : </label> <input
+			type="text" name="duree" id="inputDuree"
+			data-th-disabled="${#strings.isEmpty(urlAction)}"
+			data-th-field="*{duree}" /></li>
+
+		<li><label for="selectActeurs">Acteur(s) : </label> <th:block
+				data-th-if="${#strings.isEmpty(urlAction)}">
+				<select id="selectActeurs"
+					data-th-disabled="${#strings.isEmpty(urlAction)}"
+					multiple="multiple">
+					<option data-th-each="acteur:*{acteurs}"
+						data-th-text="${'- '+acteur.prenom+' '+acteur.nom}"></option>
+				</select>
+			</th:block> <th:block data-th-if="${not #strings.isEmpty(urlAction)}">
+				<select id="selectActeurs" multiple="multiple"
+					data-th-field="*{acteurs}">
+					<th:block
+						data-th-replace="~{fragments/fragment-participants-form :: frag-participants-form}">
+					</th:block>
+				</select>
+			</th:block></li>
+		<li><label for="inputSynopsis">Synopsis : </label> <textarea
+				name="synopsis" id="inputSynopsis"
+				data-th-disabled="${#strings.isEmpty(urlAction)}"
+				data-th-field="*{synopsis}" rows="4"></textarea></li>
+		<th:block
+			data-th-if="${not #lists.isEmpty(film.avis) && #strings.isEmpty(urlAction)}">
+			<li data-th-replace="~{fragments/fragment-avis :: frag-avis}"></li>
+		</th:block>
+		<th:block data-th-if="${not #strings.isEmpty(urlAction)}">
+			<li>
+				<button type="submit">Enregistrer</button>
+			</li>
+		</th:block>
+
+
+	</ul>
+
+</form>
