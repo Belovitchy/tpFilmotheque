@@ -14,5 +14,9 @@ public class Participant extends Personne {
 		super(nom, prenom);
 		// TODO Auto-generated constructor stub
 	}
+	
+	public Participant() {
+		// TODO Auto-generated constructor stub
+	}
 
 }
