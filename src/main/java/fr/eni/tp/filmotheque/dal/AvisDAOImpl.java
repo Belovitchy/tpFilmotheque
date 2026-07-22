@@ -25,6 +25,10 @@ public class AvisDAOImpl implements AvisDAO {
 	private final String FIND_BY_FILM =
 			"SELECT id, note, commentaire, id_membre, id_film FROM avis "
 			+ "WHERE id_film = :idFilm";
+	
+	private final String COUNT_AVIS =
+			"SELECT count(id) FROM avis "
+			+ "WHERE id_membre = :idMembre AND id_film = :idFilm";
 
 	public AvisDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
 		this.jdbcTemplate = jdbcTemplate;
@@ -47,6 +51,15 @@ public class AvisDAOImpl implements AvisDAO {
 		return jdbcTemplate.query(FIND_BY_FILM, namedParameters, new AvisRowMapper());
 	}
 	
+	@Override
+	public int countAvis(long idFilm, long idMembre) {
+		MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+		namedParameters.addValue("idFilm", idFilm);
+		namedParameters.addValue("idMembre", idMembre);
+		return jdbcTemplate.queryForObject(COUNT_AVIS, namedParameters, Integer.class);
+		
+	}
+	
 	class AvisRowMapper implements RowMapper<Avis>{
 
 		@Override
@@ -65,5 +78,7 @@ public class AvisDAOImpl implements AvisDAO {
 		}
 		
 	}
+
+
 
 }

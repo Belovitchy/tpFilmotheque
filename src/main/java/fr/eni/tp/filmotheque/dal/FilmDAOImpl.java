@@ -32,6 +32,8 @@ public class FilmDAOImpl implements FilmDao {
 			"SELECT id, titre, annee, duree, synopsis, id_realisateur, id_genre FROM film";
 	private final String FIND_TITLE =
 			"SELECT titre From film Where id = :id";
+	private final String FIND_UNIQUE_TITRE =
+			"SELECT count(titre) FROM FILM WHERE  titre like :titre";
 	
 	public FilmDAOImpl(NamedParameterJdbcTemplate jdbcTemplate) {
 		this.jdbcTemplate = jdbcTemplate;
@@ -77,6 +79,15 @@ public class FilmDAOImpl implements FilmDao {
 		return jdbcTemplate.queryForObject(FIND_TITLE, namedParameters, String.class);
 	}
 	
+	@Override
+	public boolean findTitre(String titre) {
+		MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+		namedParameters.addValue("titre", titre);
+		int count = jdbcTemplate.queryForObject(
+				FIND_UNIQUE_TITRE, namedParameters, Integer.class);
+		return count >=1;
+	}
+	
 	class FilmRowMapper implements RowMapper<Film>{
 		
 		//transformer une ligne en un objet
@@ -101,5 +112,7 @@ public class FilmDAOImpl implements FilmDao {
 		}
 		
 	}
+
+	
 
 }

@@ -13,4 +13,6 @@ public interface FilmDao {
 	List<Film> findAll();
 
 	String findTitre(long id);
+	
+	boolean findTitre(String titre);
 }

@@ -10,6 +10,7 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
 
 <th:block id="ressources-css">
 	<link rel="stylesheet" href="/css/demo-form.css">
+	<link rel="stylesheet" href="/css/demo-error.css">
 </th:block>
 
 </head>
@@ -20,17 +21,24 @@ data-th-replace="~{layouts/layout :: layout-demo(titrePage=~{:: title},
         <form data-th-action="@{/avis/creer?idFilm=}+${idFilm}" method="post"
         data-th-object="${avis}">
         	<h1>Ajouter un avis au film : <span data-th-text ="${titreFilm}"></span></h1>
+        	     <div
+		data-th-replace="~{fragments/errors/fragment-errors :: frag-errors}"></div>  
         		<ul class="flex-outer">
 	        		<li>
 	        			<label for="inputNote">Note : </label>
 	        			<input type="number" name="note" id="inputNote" required min="0" max="5"
 	        			data-th-field="*{note}"/>
+	        			<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(note)}"></div>
+	        			
 	        		</li>
 	        		<li>
 	        			<label for="inputCommentaire">Commentaire : </label>
 	        			<textarea  name="commentaire" id="inputCommentaire"
 	        			required minlength="1" maxlength="255" rows="3"
 	        			data-th-field="*{commentaire}"></textarea>
+	        			<div
+					data-th-replace="~{fragments/errors/fragment-error :: frag-error(commentaire)}"></div>
 	        		</li>
 	        		<li>
 	        			<button type="submit">ENREGISTRER</button>

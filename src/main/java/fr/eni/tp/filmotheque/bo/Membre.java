@@ -1,5 +1,7 @@
 package fr.eni.tp.filmotheque.bo;
 
+import java.util.Objects;
+
 public class Membre extends Personne {
 	
 	
@@ -72,6 +74,28 @@ public class Membre extends Personne {
 		builder.append(admin);				
 		
 		return builder.toString();
+	}
+
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = super.hashCode();
+		result = prime * result + Objects.hash(admin, pseudo);
+		return result;
+	}
+
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (!super.equals(obj))
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Membre other = (Membre) obj;
+		return admin == other.admin && Objects.equals(pseudo, other.pseudo);
 	}
 	
 	
